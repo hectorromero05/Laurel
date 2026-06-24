@@ -1,149 +1,170 @@
 import "./App.css";
 
-export default function App() {
-  const whatsapp = "https://wa.me/523330000000";
+const whatsappUrl = "https://wa.me/523337491813";
+const mapsUrl = "https://maps.app.goo.gl/6Zpih13P4VBTYFTT8";
 
+const desayunos = [
+  { name: "Huevos al gusto", desc: "Preparados al momento con guarnición de la casa y pan artesanal.", price: "$--" },
+  { name: "Chilaquiles", desc: "Rojos o verdes, crema, queso, cebolla y proteína opcional.", price: "$--" },
+  { name: "Lonche de chilaquiles", desc: "Pan crujiente relleno de chilaquiles, queso y salsa cremosa.", price: "$--" },
+  { name: "Omelette", desc: "Con vegetales frescos, queso y ensalada ligera de temporada.", price: "$--" },
+  { name: "Croque Madame", desc: "Pan artesanal, mezcla de quesos, jamón de pavo y huevo estrellado.", price: "$--" },
+  { name: "Lonche bañado", desc: "Relleno tradicional con salsa roja, cebolla curtida y aguacate.", price: "$--" },
+  { name: "Molletes", desc: "Frijoles refritos, queso fundido y pico de gallo hecho en casa.", price: "$--" },
+  { name: "Pan francés", desc: "Dorado con canela, crema suave y frutos rojos.", price: "$--" },
+  { name: "Waffles", desc: "Crujientes por fuera, suaves por dentro, con fruta y topping dulce.", price: "$--" },
+  { name: "Hot cakes", desc: "Esponjosos, servidos con fruta, mantequilla y miel de la casa.", price: "$--" },
+];
+
+const bebidas = [
+  ["Café espresso", "$--"],
+  ["Americano", "$--"],
+  ["Café latte", "$--"],
+  ["Chai", "$--"],
+  ["Chocolate", "$--"],
+  ["Jugo de naranja", "$--"],
+  ["Refrescos", "$--"],
+];
+
+export default function App() {
   return (
     <div className="app">
-      <nav className="navbar">
-        <h2>Sabor Local</h2>
-        <div>
-          <a href="#menu">Menú</a>
-          <a href="#galeria">Galería</a>
+      <nav className="navbar" aria-label="Navegación principal">
+        <a className="brand" href="#inicio" aria-label="Ir al inicio de Laurel">
+          <img src="/logo.png" alt="" onError={(event) => { event.currentTarget.style.display = "none"; }} />
+          <span>Laurel</span>
+        </a>
+        <div className="nav-links">
+          <a href="#desayunos">Desayunos</a>
+          <a href="#bebidas">Bebidas</a>
           <a href="#ubicacion">Ubicación</a>
-          <a href={whatsapp} target="_blank">Pedir</a>
+          <a href={whatsappUrl} target="_blank" rel="noreferrer">WhatsApp</a>
         </div>
       </nav>
 
-      <header className="hero">
+      <header className="hero" id="inicio">
+        <div className="hero-art" aria-hidden="true">☕</div>
         <div className="hero-content">
-          <span>Promos disponibles hoy</span>
-          <h1>Comida deliciosa, rápida y hecha con cariño</h1>
-          <p>Platillos frescos, porciones generosas y servicio para llevar.</p>
+          <p className="eyebrow">Cafetería · desayunos · brunch</p>
+          <h1>Laurel</h1>
+          <h2>Desayunos artesanales y café para comenzar bien el día</h2>
+          <p>Platillos preparados al momento, bebidas calientes y un ambiente ideal para disfrutar.</p>
           <div className="hero-buttons">
-            <a href={whatsapp} target="_blank">Pedir por WhatsApp</a>
-            <a href="#menu" className="secondary">Ver menú</a>
+            <a href="#desayunos">Ver menú</a>
+            <a className="secondary" href={whatsappUrl} target="_blank" rel="noreferrer">Contactar por WhatsApp</a>
+            <a className="ghost" href={mapsUrl} target="_blank" rel="noreferrer">Cómo llegar</a>
           </div>
         </div>
       </header>
 
-      <section className="info">
-        <div className="card">
-          <h3>📍 Ubicación</h3>
-          <p>Agrega aquí la dirección del negocio</p>
-        </div>
-        <div className="card">
-          <h3>🕒 Horario</h3>
-          <p>Lunes a domingo · 12:00 PM - 10:00 PM</p>
-        </div>
-        <div className="card">
-          <h3>📞 Contacto</h3>
-          <p>333 000 0000</p>
-        </div>
-      </section>
+      <main>
+        <section className="intro-cards" aria-label="Experiencia Laurel">
+          <Feature title="Platillos preparados al momento" text="Cocina fresca, porciones cuidadas y sabor casero en cada desayuno." />
+          <Feature title="Desayunos y café" text="Opciones dulces, saladas y bebidas calientes para acompañar tu mañana." />
+          <Feature title="Ambiente tranquilo para disfrutar" text="Un espacio cálido, elegante y relajado para venir sin prisa." />
+        </section>
 
-      <section className="menu" id="menu">
-        <p className="section-label">Menú</p>
-        <h2>Lo favorito de la casa</h2>
+        <section className="menu-section" id="desayunos">
+          <div className="section-heading">
+            <p className="eyebrow">Menú de la mañana</p>
+            <h2>Desayunos</h2>
+            <p>Precios editables. Cambia los valores en el arreglo de productos para actualizar el menú.</p>
+          </div>
+          <div className="breakfast-layout">
+            <div className="menu-list">
+              {desayunos.map((item) => <MenuItem key={item.name} {...item} />)}
+            </div>
+            <div className="image-stack" aria-label="Imágenes sugeridas de desayunos">
+              <img src="/chilaquiles.jpg" alt="Chilaquiles Laurel" />
+              <img src="/waffles.jpg" alt="Waffles Laurel" />
+              <img src="/desayuno.jpg" alt="Desayuno Laurel" />
+            </div>
+          </div>
+        </section>
 
-        <div className="menu-grid">
-          <FoodCard
-            img="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?q=80&w=800&auto=format&fit=crop"
-            title="Hamburguesa BBQ"
-            desc="Carne jugosa, queso, tocino, papas y bebida."
-            price="$149"
-          />
-          <FoodCard
-            img="https://images.unsplash.com/photo-1565299585323-38d6b0865b47?q=80&w=800&auto=format&fit=crop"
-            title="Tacos Especiales"
-            desc="Orden de tacos con salsa de la casa."
-            price="$99"
-          />
-          <FoodCard
-            img="https://images.unsplash.com/photo-1600891964599-f61ba0e24092?q=80&w=800&auto=format&fit=crop"
-            title="Combo Familiar"
-            desc="Ideal para compartir entre 3 o 4 personas."
-            price="$299"
-          />
-        </div>
-      </section>
+        <section className="drinks-section" id="bebidas">
+          <div>
+            <p className="eyebrow">Bebidas</p>
+            <h2>Café, jugos y algo más</h2>
+            <p>El complemento perfecto para desayunar, platicar o hacer una pausa.</p>
+          </div>
+          <div className="drinks-card">
+            {bebidas.map(([name, price]) => <DrinkItem key={name} name={name} price={price} />)}
+          </div>
+        </section>
 
-      <section className="gallery" id="galeria">
-        <p className="section-label">Galería</p>
-        <h2>Nuestros platillos</h2>
+        <section className="experience" id="experiencia">
+          <p className="eyebrow">Experiencia Laurel</p>
+          <h2>Artesanal, cálido y con detalles que se sienten</h2>
+          <div className="experience-grid">
+            <Feature title="Platillos preparados al momento" text="Cada orden se prepara con atención, cuidando textura, temperatura y presentación." />
+            <Feature title="Desayunos y café" text="Clásicos de brunch, pan dulce, café espresso y bebidas reconfortantes." />
+            <Feature title="Ambiente tranquilo para disfrutar" text="Diseño oscuro, acentos crema y una sensación de menú de pizarrón contemporáneo." />
+          </div>
+        </section>
 
-        <div className="gallery-grid">
-          <img src="https://images.unsplash.com/photo-1550547660-d9450f859349?q=80&w=800&auto=format&fit=crop" />
-          <img src="https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?q=80&w=800&auto=format&fit=crop" />
-          <img src="https://images.unsplash.com/photo-1540189549336-e6e99c3679fe?q=80&w=800&auto=format&fit=crop" />
-          <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?q=80&w=800&auto=format&fit=crop" />
-        </div>
-      </section>
+        <section className="location" id="ubicacion">
+          <div className="location-copy">
+            <p className="eyebrow">Ubicación</p>
+            <h2>Visítanos en Guadalajara</h2>
+            <p>Abre la ubicación en Google Maps para calcular tu ruta y llegar directo a Laurel.</p>
+            <a href={mapsUrl} target="_blank" rel="noreferrer">Abrir en Google Maps</a>
+          </div>
+          <iframe title="Mapa aproximado de Laurel en Guadalajara, Jalisco" src="https://www.google.com/maps?q=Guadalajara,Jalisco,Mexico&output=embed" loading="lazy" referrerPolicy="no-referrer-when-downgrade"></iframe>
+        </section>
 
-      <section className="reviews">
-        <p className="section-label">Opiniones</p>
-        <h2>Clientes felices</h2>
+        <section className="contact" id="contacto">
+          <div>
+            <p className="eyebrow">Contacto</p>
+            <h2>Reserva o consulta por WhatsApp</h2>
+            <p>Reserva, consulta disponibilidad o pide información por WhatsApp.</p>
+          </div>
+          <a href={whatsappUrl} target="_blank" rel="noreferrer">Enviar WhatsApp</a>
+        </section>
+      </main>
 
-        <div className="review-grid">
-          <Review text="Excelente sabor y muy buena atención." name="Juan Pérez" />
-          <Review text="La mejor hamburguesa de la zona." name="María López" />
-          <Review text="Rápido, rico y buen precio." name="Carlos Medina" />
-        </div>
-      </section>
-
-      <section className="location" id="ubicacion">
+      <footer className="footer">
         <div>
-          <p className="section-label">Ubicación</p>
-          <h2>Ven a visitarnos</h2>
-          <p>Estamos listos para atenderte o preparar tu pedido para llevar.</p>
-          <a href="https://maps.google.com" target="_blank">Abrir en Google Maps</a>
+          <h2>Laurel</h2>
+          <p>Desayunos y café</p>
+          <p>WhatsApp: +52 1 33 3749 1813</p>
         </div>
-
-        <iframe
-          title="Mapa"
-          src="https://www.google.com/maps?q=Guadalajara,Jalisco&output=embed"
-          loading="lazy"
-        ></iframe>
-      </section>
-
-      <section className="cta">
-        <h2>¿Se te antojó?</h2>
-        <p>Haz tu pedido por WhatsApp y lo preparamos para ti.</p>
-        <a href={whatsapp} target="_blank">Ordenar ahora</a>
-      </section>
-
-      <footer>
-        <h3>Sabor Local</h3>
-        <p>Comida deliciosa, rápida y hecha con cariño.</p>
-        <p>© 2026 Sabor Local. Todos los derechos reservados.</p>
+        <a href={mapsUrl} target="_blank" rel="noreferrer">Ubicación</a>
       </footer>
 
-      <a className="whatsapp" href={whatsapp} target="_blank">
-        💬
-      </a>
+      <a className="whatsapp" href={whatsappUrl} target="_blank" rel="noreferrer" aria-label="Contactar por WhatsApp">💬</a>
     </div>
   );
 }
 
-function FoodCard({ img, title, desc, price }) {
+function MenuItem({ name, desc, price }) {
   return (
-    <div className="food-card">
-      <img src={img} />
-      <div>
-        <h3>{title}</h3>
-        <p>{desc}</p>
+    <article className="menu-item">
+      <div className="menu-item-title">
+        <h3>{name}</h3>
         <span>{price}</span>
       </div>
+      <p>{desc}</p>
+    </article>
+  );
+}
+
+function DrinkItem({ name, price }) {
+  return (
+    <div className="drink-item">
+      <span>{name}</span>
+      <i aria-hidden="true"></i>
+      <strong>{price}</strong>
     </div>
   );
 }
 
-function Review({ text, name }) {
+function Feature({ title, text }) {
   return (
-    <div className="review">
-      <div>⭐⭐⭐⭐⭐</div>
-      <p>“{text}”</p>
-      <strong>- {name}</strong>
-    </div>
+    <article className="feature-card">
+      <span aria-hidden="true">✦</span>
+      <h3>{title}</h3>
+      <p>{text}</p>
+    </article>
   );
 }
